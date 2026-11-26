@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use InvariaCore in your research, please cite it using the metadata from this file."
+message: "If you use InvariaCore or InvariaCore-DL in your research, please cite this repository."
 title: "InvariaCore"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-11-26"
 license: Apache-2.0
 authors:
@@ -10,12 +10,15 @@ authors:
     orcid: "https://orcid.org/0009-0000-7379-5738"
     affiliation: "Prince of Songkla University"
 keywords:
+  - cyber-physical security
+  - white-box ai
+  - cellular sheaf cohomology
+  - adversarial machine learning
   - rust
   - pyo3
-  - cyber-physical-security
-  - sheaf-cohomology
-  - white-box-ml
+  - eco-wind
 abstract: >
-  InvariaCore is a Pure-Rust (#![no_std]) white-box cyber-physical security,
-  anomaly detection, and strategic defense engine (wheel < 5 MiB, peak RSS <= 150.0 MiB).
-  Supported by EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220).
+  Pure-Rust (#![no_std]) white-box cyber-physical security, anomaly detection, and adversarial Nash defense
+  monorepo library (invariacore and invariacore-dl) across Physics/CPS, Finance/AML, and Enterprise Claims Audit,
+  funded by the European Union Erasmus+ CBHE project ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220)
+  and engineered for low-footprint execution (wheel size < 5 MiB, benchmark Peak RSS <= 150.0 MiB).

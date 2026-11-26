@@ -31,14 +31,29 @@ dependencies = [
 
 [[package]]
 name = "invariacore-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "libm",
 ]
 
 [[package]]
+name = "invariacore-dl"
+version = "0.2.0"
+dependencies = [
+ "invariacore-core",
+]
+
+[[package]]
+name = "invariacore-dl-py"
+version = "0.2.0"
+dependencies = [
+ "invariacore-dl",
+ "pyo3",
+]
+
+[[package]]
 name = "invariacore-py"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "invariacore-core",
  "pyo3",

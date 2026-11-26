@@ -23,7 +23,7 @@ from invariacore._core import (
 )
 from invariacore.engine import DiagnosisReport, WhiteBoxCyberSEM
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 physics = SimpleNamespace(
     arrhenius_ctd=arrhenius_ctd,

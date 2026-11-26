@@ -1,0 +1,13 @@
+[package]
+name = "invariacore-dl-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "_invariacore_dl"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
+invariacore-dl = { path = "../../crates/invariacore-dl" }

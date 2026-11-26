@@ -1,16 +1,21 @@
 [workspace]
-members = ["crates/invariacore-core", "bindings/python"]
 resolver = "2"
+members = [
+    "crates/invariacore-core",
+    "crates/invariacore-dl",
+    "bindings/python",
+    "bindings/python-dl",
+]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-authors = ["Chatchawich Chaihong <6610130021@email.psu.ac.th>"]
+authors = ["Chatchawich Chaihong"]
 repository = "https://github.com/chatchawich-c/InvariaCore"
 
 [profile.release]
-lto = true
+lto = "fat"
 codegen-units = 1
-opt-level = 3
+opt-level = "s"
 strip = true

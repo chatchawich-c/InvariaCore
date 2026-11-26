@@ -1,0 +1,27 @@
+{
+  "title": "InvariaCore: Pure-Rust White-Box Cyber-Physical Security and Adversarial Invariant Engine",
+  "upload_type": "software",
+  "description": "Pure-Rust (#![no_std]) white-box cyber-physical security, anomaly detection, and adversarial Nash defense engine (invariacore and invariacore-dl) across Physics/CPS, Finance/AML, and Enterprise Claims Audit, supported by the EU Erasmus+ CBHE ECO-WIND project (Grant No. ERASMUS-EDU-2025-CBHE-101177220).",
+  "creators": [
+    {
+      "name": "Chaihong, Chatchawich",
+      "affiliation": "Prince of Songkla University",
+      "orcid": "0009-0000-7379-5738"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "cyber-physical security",
+    "white-box ai",
+    "cellular sheaf cohomology",
+    "adversarial machine learning",
+    "rust",
+    "pyo3",
+    "eco-wind"
+  ],
+  "grants": [
+    {
+      "id": "101177220"
+    }
+  ]
+}
