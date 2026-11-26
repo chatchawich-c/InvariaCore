@@ -1,5 +1,7 @@
 # InvariaCore (v0.2.1)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24570209.svg)](https://doi.org/10.5281/zenodo.24570209)
+
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 Pure-Rust (`#![no_std]`) White-Box Cyber-Physical Security, Anomaly Detection, and Strategic Defense Engine across **Physics/CPS**, **Finance/AML**, and **Enterprise Claims Audit**.
