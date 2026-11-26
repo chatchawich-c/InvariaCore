@@ -23,7 +23,11 @@ from invariacore._core import (
 )
 from invariacore.engine import DiagnosisReport, WhiteBoxCyberSEM
 
-__version__ = "0.2.0"
+from importlib.metadata import PackageNotFoundError, version as _pkg_version
+try:
+    __version__ = _pkg_version("invariacore")
+except PackageNotFoundError:
+    __version__ = "0.2.1"
 
 physics = SimpleNamespace(
     arrhenius_ctd=arrhenius_ctd,
