@@ -4,13 +4,13 @@ build-backend = "maturin"
 
 [project]
 name = "invariacore-dl"
-version = "0.2.0"
+version = "0.2.1"
 description = "White-box differentiable cyber-physical security & adversarial Nash training"
 readme = "../../README.md"
 requires-python = ">=3.9"
 license = { text = "MIT OR Apache-2.0" }
 authors = [{ name = "Chatchawich Chaihong" }]
-dependencies = ["numpy>=1.24", "invariacore>=0.2.0"]
+dependencies = ["numpy>=1.24", "invariacore>=0.2.1"]
 
 [tool.maturin]
 python-source = "python"

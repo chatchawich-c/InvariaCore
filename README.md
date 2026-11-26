@@ -1,4 +1,4 @@
-# InvariaCore (v0.2.0)
+# InvariaCore (v0.2.1)
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 

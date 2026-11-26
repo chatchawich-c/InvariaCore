@@ -1,4 +1,4 @@
-# InvariaCore v0.2.0
+# InvariaCore v0.2.1
 
 **InvariaCore** is a standalone Pure-Rust (`#![no_std]`) white-box cyber-physical security and invariant engine designed to operate alongside `AnemoCore` and `AetioCore` with zero cross-dependency.
 
