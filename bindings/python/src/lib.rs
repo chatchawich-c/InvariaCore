@@ -1,0 +1,266 @@
+#![allow(clippy::useless_conversion)]
+use invariacore_core::{
+    aero, audit, conformal_aci, drift_filter, fdia_observer, finance, game_guard, goertzel_cpg,
+    monotonic, redteam, seven_si, sheaf_auditor, symmetry, thermal,
+};
+use pyo3::prelude::*;
+use pyo3::types::PyDict;
+
+#[pyfunction]
+fn diffuse_common_mode(
+    py: Python<'_>,
+    x: Vec<f64>,
+    edges: Vec<(usize, usize, f64)>,
+    tau: f64,
+    steps: usize,
+) -> (Vec<f64>, Vec<f64>, f64) {
+    py.allow_threads(|| {
+        let ge: Vec<drift_filter::GraphEdge> = edges
+            .into_iter()
+            .map(|(u, v, weight)| drift_filter::GraphEdge { u, v, weight })
+            .collect();
+        let r = drift_filter::diffuse_common_mode(&x, &ge, tau, steps);
+        (r.common_mode, r.local_residual, r.max_common_shift)
+    })
+}
+
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn fdia_step<'py>(
+    py: Python<'py>,
+    init_temp_c: f64,
+    temp_meas_c: f64,
+    temp_amb_c: f64,
+    p_loss_kw: f64,
+    v_meas_ms: f64,
+    v_wake_ref_ms: f64,
+    dt_sec: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let mut obs = fdia_observer::FdiaObserver::new(init_temp_c);
+    let r = obs.step(fdia_observer::FdiaInput {
+        temp_meas_c,
+        temp_amb_c,
+        p_loss_kw,
+        v_meas_ms,
+        v_wake_ref_ms,
+        dt_sec,
+    });
+    let d = PyDict::new_bound(py);
+    d.set_item("r_thermal_kw", r.r_thermal_kw)?;
+    d.set_item("r_spatial_ms", r.r_spatial_ms)?;
+    d.set_item("virtual_temp_c", r.virtual_temp_c)?;
+    d.set_item("is_fdia_alert", r.is_fdia_alert)?;
+    Ok(d)
+}
+
+#[pyfunction]
+fn sheaf_energy(
+    py: Python<'_>,
+    n_nodes: usize,
+    edges: Vec<(usize, usize, f64, f64)>,
+    node_values: Vec<f64>,
+    node_threshold: f64,
+) -> (f64, f64, Vec<usize>) {
+    py.allow_threads(|| {
+        let se: Vec<sheaf_auditor::SheafEdge> = edges
+            .into_iter()
+            .map(|(u, v, f_u, f_v)| sheaf_auditor::SheafEdge { u, v, f_u, f_v })
+            .collect();
+        let aud = sheaf_auditor::SheafAuditor::new(n_nodes, se);
+        let r = aud.audit(&node_values, node_threshold);
+        (r.dirichlet_energy, r.common_mode_shift, r.obstructed_nodes)
+    })
+}
+
+#[pyfunction]
+fn check_seven_si(
+    py: Python<'_>,
+    a_matrix: Vec<f64>,
+    m_invariants: usize,
+    n_sensors: usize,
+    samples: Vec<Vec<f64>>,
+    sensor_threshold: f64,
+) -> Vec<(f64, f64, Vec<usize>)> {
+    py.allow_threads(|| {
+        let mut eng = seven_si::SevenSiEngine::new(a_matrix, m_invariants, n_sensors);
+        samples
+            .iter()
+            .map(|row| {
+                let r = eng.evaluate(row, sensor_threshold);
+                (r.residual_norm, r.max_drift, r.compromised_sensors)
+            })
+            .collect()
+    })
+}
+
+#[pyfunction]
+fn cpg_step(
+    py: Python<'_>,
+    samples: Vec<f64>,
+    fleet_rocof: Vec<f64>,
+    fs_hz: f64,
+    target_hz: f64,
+    window: usize,
+) -> Vec<(f64, f64, f64, bool)> {
+    py.allow_threads(|| {
+        let mut cpg = goertzel_cpg::GoertzelCpg::new(fs_hz, target_hz, window);
+        samples
+            .into_iter()
+            .zip(fleet_rocof)
+            .map(|(x, f)| {
+                let r = cpg.step(x, f);
+                (
+                    r.spectral_ratio,
+                    r.notched_signal,
+                    r.damping_torque,
+                    r.cyber_disconnect,
+                )
+            })
+            .collect()
+    })
+}
+
+#[pyfunction]
+fn aci_update(target_alpha: f64, gamma: f64, cal_scores: Vec<f64>, score: f64) -> (bool, f64, f64) {
+    let mut aci = conformal_aci::ConformalAci::new(target_alpha, gamma);
+    aci.fit_calibration(cal_scores);
+    let d = aci.update(score);
+    (d.is_alert, d.threshold, d.confidence)
+}
+
+#[pyfunction]
+fn nash_update(num_strategies: usize, eta: f64, losses: Vec<f64>) -> Vec<f64> {
+    let mut g = game_guard::NashGameGuard::new(num_strategies, eta);
+    g.update(&losses).to_vec()
+}
+
+#[pyfunction]
+fn inject_fdia_step(series: Vec<f64>, start_idx: usize, bias: f64) -> Vec<f64> {
+    redteam::RedTeamInjector::inject_fdia_step(&series, start_idx, bias)
+}
+
+#[pyfunction]
+fn inject_apt_drift(series: Vec<f64>, start_idx: usize, slope: f64) -> Vec<f64> {
+    redteam::RedTeamInjector::inject_apt_drift(&series, start_idx, slope)
+}
+
+#[pyfunction]
+fn inject_resonance(
+    series: Vec<f64>,
+    start_idx: usize,
+    fs_hz: f64,
+    target_hz: f64,
+    amp: f64,
+) -> Vec<f64> {
+    redteam::RedTeamInjector::inject_resonance(&series, start_idx, fs_hz, target_hz, amp)
+}
+
+#[pyfunction]
+fn arrhenius_ctd(
+    py: Python<'_>,
+    temps_k: Vec<f64>,
+    dt_sec: f64,
+    ea: f64,
+    t_ref: f64,
+) -> (Vec<f64>, f64) {
+    py.allow_threads(|| thermal::arrhenius_ctd(&temps_k, dt_sec, ea, t_ref))
+}
+
+#[pyfunction]
+fn betz_residual(
+    py: Python<'_>,
+    v: Vec<f64>,
+    rho: Vec<f64>,
+    area: f64,
+    p_pred: Vec<f64>,
+) -> (f64, f64) {
+    py.allow_threads(|| aero::betz_residual(&v, &rho, area, &p_pred))
+}
+
+#[pyfunction]
+#[pyo3(signature = (wind_deg, nacelle_deg, p=3.0))]
+fn yaw_invariant(
+    py: Python<'_>,
+    wind_deg: Vec<f64>,
+    nacelle_deg: Vec<f64>,
+    p: f64,
+) -> (Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>) {
+    let o = py.allow_threads(|| symmetry::yaw_invariant(&wind_deg, &nacelle_deg, p));
+    (o.delta_rad, o.sin_delta, o.cos_delta, o.yaw_factor)
+}
+
+#[pyfunction]
+fn project_health_monotonic(py: Python<'_>, scores: Vec<f64>) -> Vec<f64> {
+    py.allow_threads(|| monotonic::pava_nonincreasing(&scores))
+}
+
+#[pyfunction]
+fn mule_guard_step(
+    inflow: f64,
+    outflow: f64,
+    fee: f64,
+    kyc_income: f64,
+    pt_lim: f64,
+    vel_lim: f64,
+) -> (f64, f64, f64, bool) {
+    let mut g = finance::ZeroCapacitanceGuard::new(pt_lim, vel_lim);
+    let r = g.step(inflow, outflow, fee, kyc_income);
+    (
+        r.balance_delta,
+        r.pass_through_ratio,
+        r.cumulative_velocity,
+        r.is_mule_alert,
+    )
+}
+
+#[pyfunction]
+fn macro_cash_witness(cash_ratio: f64, vat_ratio: f64, elec_ratio: f64, pos_ratio: f64) -> f64 {
+    finance::macro_cash_witness(cash_ratio, vat_ratio, elec_ratio, pos_ratio)
+}
+
+#[pyfunction]
+fn id_recycling_step(
+    id_events: f64,
+    physical_capacity: f64,
+    padding_limit: f64,
+) -> (f64, f64, bool) {
+    let mut g = audit::IdRecyclingGuard::new(padding_limit);
+    let r = g.step(id_events, physical_capacity);
+    (
+        r.capacity_violation,
+        r.cumulative_padding,
+        r.is_padding_alert,
+    )
+}
+
+#[pyfunction]
+fn unique_id_entropy(id_counts: Vec<usize>) -> f64 {
+    audit::unique_id_entropy(&id_counts)
+}
+
+#[pymodule]
+fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    for f in [
+        wrap_pyfunction!(diffuse_common_mode, m)?,
+        wrap_pyfunction!(fdia_step, m)?,
+        wrap_pyfunction!(sheaf_energy, m)?,
+        wrap_pyfunction!(check_seven_si, m)?,
+        wrap_pyfunction!(cpg_step, m)?,
+        wrap_pyfunction!(aci_update, m)?,
+        wrap_pyfunction!(nash_update, m)?,
+        wrap_pyfunction!(inject_fdia_step, m)?,
+        wrap_pyfunction!(inject_apt_drift, m)?,
+        wrap_pyfunction!(inject_resonance, m)?,
+        wrap_pyfunction!(arrhenius_ctd, m)?,
+        wrap_pyfunction!(betz_residual, m)?,
+        wrap_pyfunction!(yaw_invariant, m)?,
+        wrap_pyfunction!(project_health_monotonic, m)?,
+        wrap_pyfunction!(mule_guard_step, m)?,
+        wrap_pyfunction!(macro_cash_witness, m)?,
+        wrap_pyfunction!(id_recycling_step, m)?,
+        wrap_pyfunction!(unique_id_entropy, m)?,
+    ] {
+        m.add_function(f)?;
+    }
+    Ok(())
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "invariacore"
+version = "0.1.0"
+description = "Pure-Rust White-Box Cyber-Physical Security & Invariant Engine"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "Chatchawich Chaihong", email = "6610130021@email.psu.ac.th" }]
+dependencies = ["numpy>=1.24"]
+
+[tool.maturin]
+python-source = "python"
+python-packages = ["invariacore"]
+module-name = "invariacore._core"
+features = ["pyo3/extension-module"]
+strip = true

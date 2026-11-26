@@ -1,0 +1,17 @@
+[package]
+name = "invariacore-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[features]
+default = ["std", "physics", "finance", "audit"]
+std = []
+physics = []
+finance = []
+audit = []
+
+[dependencies]
+libm = "0.2"
