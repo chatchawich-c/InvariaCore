@@ -54,7 +54,7 @@ impl CertificateEmitter for InvariaCertificate {
         let _ = writeln!(s, "(assert (> sigma_min 0.0))");
         let _ = writeln!(
             s,
-            "(assert (and (>= balance_delta (- 1e-6)) (<= balance_delta 1e-6)))"
+            "(assert (and (>= balance_delta (- 0.000001)) (<= balance_delta 0.000001)))"
         );
         let _ = writeln!(s, "(assert (<= nash_payoff 0.0))");
         let _ = writeln!(s, "(check-sat)");

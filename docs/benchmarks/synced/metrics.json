@@ -1,0 +1,63 @@
+{
+  "library": "InvariaCore",
+  "version": "0.2.2",
+  "peak_rss_mib": 28.86,
+  "results": [
+    {
+      "suite": "CPS/SCADA SheafGuard + Attribute",
+      "engine": "InvariaCore-DL",
+      "p50_ms": 0.030946990591473877,
+      "p99_ms": 0.04524907737504691,
+      "metric": "edge1=289.0"
+    },
+    {
+      "suite": "Finance Mule + Macro Cash (M*V=P*Y)",
+      "engine": "InvariaCore",
+      "p50_ms": 0.0006420013960450888,
+      "p99_ms": 0.010927085531875491,
+      "metric": "alert=True, witness=1.36, peak=3.45"
+    },
+    {
+      "suite": "Audit ID-Recycling + Tripartite H^1 + Nash",
+      "engine": "InvariaCore",
+      "p50_ms": 0.0005640031304210424,
+      "p99_ms": 0.0018939183792099357,
+      "metric": "alert=True, H1=8100.0, adv_payoff=-0.25"
+    },
+    {
+      "suite": "Audit/Finance Detection Proxy",
+      "engine": "SQL Rule-Based",
+      "p50_ms": 0.006741000106558204,
+      "p99_ms": 0.012858718982897699,
+      "metric": "static_rule"
+    },
+    {
+      "suite": "Audit/Finance Detection Proxy",
+      "engine": "XGBoost",
+      "p50_ms": 31.716195997432806,
+      "p99_ms": 52.30428001144901,
+      "metric": "baseline"
+    },
+    {
+      "suite": "Audit/Finance Detection Proxy",
+      "engine": "LightGBM",
+      "p50_ms": 29.870826510887127,
+      "p99_ms": 48.36945595961879,
+      "metric": "baseline"
+    },
+    {
+      "suite": "Audit/Finance Detection Proxy",
+      "engine": "CatBoost",
+      "p50_ms": 53.93770149385091,
+      "p99_ms": 78.28290510253282,
+      "metric": "baseline"
+    },
+    {
+      "suite": "Audit/Finance Detection Proxy",
+      "engine": "NGBoost",
+      "p50_ms": 131.76590850343928,
+      "p99_ms": 135.54240269731963,
+      "metric": "baseline"
+    }
+  ]
+}
