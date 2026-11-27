@@ -3,14 +3,36 @@ site_url: https://chatchawich-c.github.io/InvariaCore/
 repo_url: https://github.com/chatchawich-c/InvariaCore
 theme:
   name: material
+  palette:
+  - scheme: default
+    primary: indigo
+    accent: deep purple
+    toggle:
+      icon: material/brightness-7
+      name: Switch to dark mode
+  - scheme: slate
+    primary: indigo
+    accent: deep purple
+    toggle:
+      icon: material/brightness-4
+      name: Switch to light mode
+  features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - search.suggest
+  - search.highlight
+  - content.code.copy
 markdown_extensions:
-  - pymdownx.arithmatex:
-      generic: true
+- pymdownx.arithmatex:
+    generic: true
 extra_javascript:
-  - javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+- javascripts/mathjax.js
+- https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 nav:
-  - Home: index.md
-  - Usage: usage.md
-  - Equations: equations.md
-  - Benchmarks: benchmarks/index.md
+- Home: index.md
+- Usage: usage.md
+- Equations: equations.md
+- Benchmarks: benchmarks/index.md
+copyright: 'Copyright &copy; 2026 Chatchawich Chaihong (ORCID: 0009-0000-7379-5738)
+  &mdash; EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220)'
