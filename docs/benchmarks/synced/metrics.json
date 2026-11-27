@@ -1,47 +1,70 @@
 {
   "library": "InvariaCore",
   "version": "0.2.2",
-  "peak_rss_mib": 186.79,
+  "peak_rss_mib": 281.68,
   "results": [
     {
+      "tier": "Tier I: Synthetic",
       "suite": "StealthID+HeavyUser",
-      "engine": "InvariaCore (H1-Proxy)",
-      "fit_ms": 138.209,
-      "infer_p50_ms": 0.364,
-      "infer_p99_ms": 0.91,
-      "metric": "Prec=0.907, Rec=0.951, F1=0.929, AUC=0.996, FAR=0.025"
+      "engine": "InvariaCore",
+      "fit_ms": 0.018,
+      "infer_p50_ms": 0.012,
+      "infer_p99_ms": 0.023,
+      "metric": "Prec=0.821, Rec=0.981, F1=0.894, AUC=0.996, FAR=0.055"
     },
     {
+      "tier": "Tier I: Synthetic",
+      "suite": "StealthID+HeavyUser",
+      "engine": "InvariaCore-DL",
+      "fit_ms": 0.903,
+      "infer_p50_ms": 0.045,
+      "infer_p99_ms": 0.052,
+      "metric": "Prec=0.448, Rec=0.971, F1=0.613, AUC=0.951, FAR=0.310"
+    },
+    {
+      "tier": "Tier I: Synthetic",
       "suite": "StealthID+HeavyUser",
       "engine": "SQL Rule-Based",
       "fit_ms": 0.0,
-      "infer_p50_ms": 0.015,
-      "infer_p99_ms": 0.016,
+      "infer_p50_ms": 0.008,
+      "infer_p99_ms": 0.062,
       "metric": "Prec=0.390, Rec=0.709, F1=0.503, AUC=0.781, FAR=0.287"
     },
     {
+      "tier": "Tier I: Synthetic",
       "suite": "StealthID+HeavyUser",
       "engine": "XGBoost",
-      "fit_ms": 66.007,
-      "infer_p50_ms": 0.477,
-      "infer_p99_ms": 0.834,
+      "fit_ms": 251.349,
+      "infer_p50_ms": 0.451,
+      "infer_p99_ms": 15.391,
       "metric": "Prec=0.889, Rec=0.932, F1=0.910, AUC=0.994, FAR=0.030"
     },
     {
+      "tier": "Tier I: Synthetic",
       "suite": "StealthID+HeavyUser",
       "engine": "LightGBM",
-      "fit_ms": 110.389,
-      "infer_p50_ms": 2.113,
-      "infer_p99_ms": 12.635,
+      "fit_ms": 258.946,
+      "infer_p50_ms": 5.462,
+      "infer_p99_ms": 8.361,
       "metric": "Prec=0.905, Rec=0.922, F1=0.913, AUC=0.995, FAR=0.025"
     },
     {
+      "tier": "Tier I: Synthetic",
       "suite": "StealthID+HeavyUser",
       "engine": "CatBoost",
-      "fit_ms": 175.34,
-      "infer_p50_ms": 0.592,
-      "infer_p99_ms": 0.978,
+      "fit_ms": 329.994,
+      "infer_p50_ms": 0.39,
+      "infer_p99_ms": 0.419,
       "metric": "Prec=0.906, Rec=0.932, F1=0.919, AUC=0.995, FAR=0.025"
+    },
+    {
+      "tier": "Tier I: Synthetic",
+      "suite": "StealthID+HeavyUser",
+      "engine": "NGBoost",
+      "fit_ms": 303.349,
+      "infer_p50_ms": 11.724,
+      "infer_p99_ms": 14.462,
+      "metric": "Prec=0.922, Rec=0.922, F1=0.922, AUC=0.993, FAR=0.020"
     }
   ]
 }
