@@ -24,8 +24,13 @@ theme:
   - search.highlight
   - content.code.copy
 markdown_extensions:
+- admonition
+- tables
 - pymdownx.arithmatex:
     generic: true
+- pymdownx.highlight
+- pymdownx.inlinehilite
+- pymdownx.superfences
 extra_javascript:
 - javascripts/mathjax.js
 - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

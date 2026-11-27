@@ -1,12 +1,25 @@
-# InvariaCore v0.2.2
+# InvariaCore `v0.2.2`
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24570209.svg)](https://doi.org/10.5281/zenodo.24570209)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/InvariaCore/)
+[![PyPI version](https://img.shields.io/pypi/v/invariacore.svg)](https://pypi.org/project/invariacore/)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/InvariaCore)
 
-**InvariaCore** is a standalone Pure-Rust (`#![no_std]`) white-box cyber-physical security and invariant engine designed to operate alongside `AnemoCore` and `AetioCore` with zero cross-dependency.
+## Overview
 
-## Key Guarantees
-- **Compiled Wheel Size:** `< 5 MiB` across Linux, macOS, and Windows.
-- **Memory Ceiling:** Peak RSS `<= 150.0 MiB` via zero-copy slices and GIL-free Rust execution.
-- **Cross-Domain Packs:** `physics` (SCADA/Grid), `finance` (AML/Macro Cash), and `audit` (Claims ID Recycling).
+High-performance Pure-Rust core library with native Python (PyO3) and R bindings for cyber-physical, financial, and audit invariant verification using sheaf cohomology and Nash game guards.
 
-*Supported by EU Erasmus+ CBHE ECO-WIND (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`).*
+## Installation
+
+```bash
+pip install invariacore
+```
+
+## Documentation & Benchmarks
+
+- **Central Benchmark Portal:** [https://chatchawich-c.github.io/CoreHub/benchmarks/](https://chatchawich-c.github.io/CoreHub/benchmarks/)
+- **Dataset Catalog (with DOIs):** [https://chatchawich-c.github.io/CoreHub/datasets/](https://chatchawich-c.github.io/CoreHub/datasets/)
+
+## Funding Attribution
+
+EU Erasmus+ CBHE **ECO-WIND** (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`).
