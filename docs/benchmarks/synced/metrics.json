@@ -1,1 +1,47 @@
-[]
+{
+  "library": "InvariaCore",
+  "version": "0.2.2",
+  "peak_rss_mib": 186.79,
+  "results": [
+    {
+      "suite": "StealthID+HeavyUser",
+      "engine": "InvariaCore (H1-Proxy)",
+      "fit_ms": 138.209,
+      "infer_p50_ms": 0.364,
+      "infer_p99_ms": 0.91,
+      "metric": "Prec=0.907, Rec=0.951, F1=0.929, AUC=0.996, FAR=0.025"
+    },
+    {
+      "suite": "StealthID+HeavyUser",
+      "engine": "SQL Rule-Based",
+      "fit_ms": 0.0,
+      "infer_p50_ms": 0.015,
+      "infer_p99_ms": 0.016,
+      "metric": "Prec=0.390, Rec=0.709, F1=0.503, AUC=0.781, FAR=0.287"
+    },
+    {
+      "suite": "StealthID+HeavyUser",
+      "engine": "XGBoost",
+      "fit_ms": 66.007,
+      "infer_p50_ms": 0.477,
+      "infer_p99_ms": 0.834,
+      "metric": "Prec=0.889, Rec=0.932, F1=0.910, AUC=0.994, FAR=0.030"
+    },
+    {
+      "suite": "StealthID+HeavyUser",
+      "engine": "LightGBM",
+      "fit_ms": 110.389,
+      "infer_p50_ms": 2.113,
+      "infer_p99_ms": 12.635,
+      "metric": "Prec=0.905, Rec=0.922, F1=0.913, AUC=0.995, FAR=0.025"
+    },
+    {
+      "suite": "StealthID+HeavyUser",
+      "engine": "CatBoost",
+      "fit_ms": 175.34,
+      "infer_p50_ms": 0.592,
+      "infer_p99_ms": 0.978,
+      "metric": "Prec=0.906, Rec=0.932, F1=0.919, AUC=0.995, FAR=0.025"
+    }
+  ]
+}
