@@ -52,3 +52,43 @@ pub fn unique_id_entropy(id_counts: &[usize]) -> f64 {
     }
     h
 }
+
+/// Tripartite Sheaf Auditor `(recorder_val, id_val, budget_val)` detecting topological
+/// obstruction $H^1 \ne 0$ across `(recorder)-(id)-(budget)` claims.
+#[inline]
+pub fn tripartite_sheaf_obstruction(
+    recorder_claims: &[f64],
+    id_claims: &[f64],
+    budget_claims: &[f64],
+) -> f64 {
+    let n = recorder_claims
+        .len()
+        .min(id_claims.len())
+        .min(budget_claims.len());
+    if n == 0 {
+        return 0.0;
+    }
+    let mut energy = 0.0;
+    for i in 0..n {
+        let d1 = recorder_claims[i] - id_claims[i];
+        let d2 = id_claims[i] - budget_claims[i];
+        let d3 = budget_claims[i] - recorder_claims[i];
+        energy += d1 * d1 + d2 * d2 + d3 * d3;
+    }
+    energy / (n as f64)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_tripartite_sheaf_obstruction() {
+        let consistent =
+            tripartite_sheaf_obstruction(&[100.0, 50.0], &[100.0, 50.0], &[100.0, 50.0]);
+        let inconsistent =
+            tripartite_sheaf_obstruction(&[100.0, 50.0], &[10.0, 50.0], &[100.0, 50.0]);
+        assert!(consistent < 1e-12);
+        assert!(inconsistent > 100.0);
+    }
+}

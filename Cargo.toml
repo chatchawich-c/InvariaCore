@@ -6,16 +6,25 @@ members = [
     "bindings/python",
     "bindings/python-dl",
 ]
+exclude = ["bindings/r"]
+default-members = ["crates/invariacore-core", "crates/invariacore-dl"]
 
 [workspace.package]
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-authors = ["Chatchawich Chaihong"]
+authors = ["Chatchawich Chaihong <6610130021@email.psu.ac.th>"]
 repository = "https://github.com/chatchawich-c/InvariaCore"
 
+[workspace.dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
+numpy = "0.22"
+rayon = "1.10"
+libm = "0.2"
+faer = "0.20"
+
 [profile.release]
-lto = "fat"
+opt-level = 3
+lto = true
 codegen-units = 1
-opt-level = "s"
 strip = true

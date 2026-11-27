@@ -1,4 +1,4 @@
-# InvariaCore v0.2.1
+# InvariaCore v0.2.2
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24570209.svg)](https://doi.org/10.5281/zenodo.24570209)
 

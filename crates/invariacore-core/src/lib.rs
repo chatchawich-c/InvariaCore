@@ -25,3 +25,6 @@ pub mod finance;
 
 #[cfg(feature = "audit")]
 pub mod audit;
+
+#[cfg(feature = "std")]
+pub mod cert;

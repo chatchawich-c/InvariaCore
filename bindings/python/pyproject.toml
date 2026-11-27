@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "invariacore"
-version = "0.2.1"
+version = "0.2.2"
 description = "Pure-Rust White-Box Cyber-Physical Security & Invariant Engine"
 requires-python = ">=3.9"
 license = { text = "MIT OR Apache-2.0" }

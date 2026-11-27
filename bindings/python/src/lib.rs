@@ -238,6 +238,53 @@ fn unique_id_entropy(id_counts: Vec<usize>) -> f64 {
     audit::unique_id_entropy(&id_counts)
 }
 
+#[pyfunction]
+#[pyo3(signature = (payoff_matrix, iters=200, eta=0.1))]
+fn solve_minimax_nash(payoff_matrix: Vec<Vec<f64>>, iters: usize, eta: f64) -> (Vec<f64>, f64) {
+    let refs: Vec<&[f64]> = payoff_matrix.iter().map(|r| r.as_slice()).collect();
+    game_guard::ZeroSumNashSolver::solve_minimax(&refs, iters, eta)
+}
+
+#[pyfunction]
+fn decouple_macro_seasonality(regional_signals: Vec<f64>, edges: Vec<(usize, usize)>) -> Vec<f64> {
+    let mut out = vec![0.0; regional_signals.len()];
+    finance::decouple_macro_seasonality(&regional_signals, &edges, &mut out);
+    out
+}
+
+#[pyfunction]
+fn tripartite_sheaf_obstruction(
+    recorder_claims: Vec<f64>,
+    id_claims: Vec<f64>,
+    budget_claims: Vec<f64>,
+) -> f64 {
+    audit::tripartite_sheaf_obstruction(&recorder_claims, &id_claims, &budget_claims)
+}
+
+#[pyfunction]
+#[pyo3(signature = (sigma_min=0.15, balance_delta=0.0, nash_payoff=-0.05))]
+fn emit_smt2(sigma_min: f64, balance_delta: f64, nash_payoff: f64) -> String {
+    use invariacore_core::cert::{CertificateEmitter, InvariaCertificate};
+    InvariaCertificate {
+        sigma_min,
+        balance_delta,
+        nash_payoff,
+    }
+    .emit_smt2()
+}
+
+#[pyfunction]
+#[pyo3(signature = (sigma_min=0.15, balance_delta=0.0, nash_payoff=-0.05))]
+fn emit_lean4(sigma_min: f64, balance_delta: f64, nash_payoff: f64) -> String {
+    use invariacore_core::cert::{CertificateEmitter, InvariaCertificate};
+    InvariaCertificate {
+        sigma_min,
+        balance_delta,
+        nash_payoff,
+    }
+    .emit_lean4()
+}
+
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     for f in [
@@ -259,6 +306,11 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
         wrap_pyfunction!(macro_cash_witness, m)?,
         wrap_pyfunction!(id_recycling_step, m)?,
         wrap_pyfunction!(unique_id_entropy, m)?,
+        wrap_pyfunction!(solve_minimax_nash, m)?,
+        wrap_pyfunction!(decouple_macro_seasonality, m)?,
+        wrap_pyfunction!(tripartite_sheaf_obstruction, m)?,
+        wrap_pyfunction!(emit_smt2, m)?,
+        wrap_pyfunction!(emit_lean4, m)?,
     ] {
         m.add_function(f)?;
     }

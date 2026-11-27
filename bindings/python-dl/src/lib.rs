@@ -38,6 +38,25 @@ impl PySheafGuard {
         self.inner.predict_anomaly(&x)
     }
 
+    fn attribute(&self, x: Vec<f64>) -> Vec<f64> {
+        self.inner.attribute(&x)
+    }
+
+    fn decision_function(&self, samples: Vec<Vec<f64>>) -> Vec<f64> {
+        samples.iter().map(|x| self.inner.energy(x)).collect()
+    }
+
+    fn predict_score(&self, samples: Vec<Vec<f64>>) -> Vec<f64> {
+        self.decision_function(samples)
+    }
+
+    fn predict(&self, samples: Vec<Vec<f64>>) -> Vec<bool> {
+        samples
+            .iter()
+            .map(|x| self.inner.predict_anomaly(x))
+            .collect()
+    }
+
     #[getter]
     fn threshold(&self) -> f64 {
         self.inner.threshold
@@ -118,11 +137,37 @@ impl PySpectralObserverNet {
     }
 }
 
+#[pyfunction]
+#[pyo3(signature = (sigma_min=0.15, balance_delta=0.0, nash_payoff=-0.05))]
+fn emit_smt2(sigma_min: f64, balance_delta: f64, nash_payoff: f64) -> String {
+    use invariacore_dl::cert::{CertificateEmitter, InvariaCertificate};
+    InvariaCertificate {
+        sigma_min,
+        balance_delta,
+        nash_payoff,
+    }
+    .emit_smt2()
+}
+
+#[pyfunction]
+#[pyo3(signature = (sigma_min=0.15, balance_delta=0.0, nash_payoff=-0.05))]
+fn emit_lean4(sigma_min: f64, balance_delta: f64, nash_payoff: f64) -> String {
+    use invariacore_dl::cert::{CertificateEmitter, InvariaCertificate};
+    InvariaCertificate {
+        sigma_min,
+        balance_delta,
+        nash_payoff,
+    }
+    .emit_lean4()
+}
+
 #[pymodule]
 fn _invariacore_dl(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add_class::<PySheafGuard>()?;
     m.add_class::<PyDimInvariantNet>()?;
     m.add_class::<PySpectralObserverNet>()?;
+    m.add_function(wrap_pyfunction!(emit_smt2, m)?)?;
+    m.add_function(wrap_pyfunction!(emit_lean4, m)?)?;
     Ok(())
 }

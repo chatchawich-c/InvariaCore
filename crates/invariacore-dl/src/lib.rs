@@ -1,11 +1,16 @@
 pub mod dim_net;
 pub mod sheaf_net;
 pub mod spectral_net;
+pub mod spectral_rmt;
 pub mod tape;
 
 pub use dim_net::DimInvariantNet;
+pub use invariacore_core::cert;
 pub use sheaf_net::SheafGuard;
 pub use spectral_net::SpectralObserverNet;
+pub use spectral_rmt::{
+    log_det_zeta, spectral_zeta, symmetric_eigenvalues, wigner_gue_vs_poisson_score,
+};
 pub use tape::{AdamState, Tape};
 
 #[cfg(test)]

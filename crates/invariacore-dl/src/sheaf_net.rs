@@ -92,4 +92,20 @@ impl SheafGuard {
     pub fn predict_anomaly(&self, x: &[f64]) -> bool {
         self.energy(x) > self.threshold
     }
+
+    /// Explainability: per-edge coboundary inconsistency energy $\|\delta_0 x\|_e^2$.
+    pub fn attribute(&self, x: &[f64]) -> Vec<f64> {
+        self.edges
+            .iter()
+            .enumerate()
+            .map(|(idx, &(u, v))| {
+                if u < x.len() && v < x.len() {
+                    let diff = self.params[2 * idx] * x[u] - self.params[2 * idx + 1] * x[v];
+                    diff * diff
+                } else {
+                    0.0
+                }
+            })
+            .collect()
+    }
 }

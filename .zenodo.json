@@ -18,5 +18,6 @@
     "rust",
     "pyo3",
     "eco-wind"
-  ]
+  ],
+  "version": "0.2.2"
 }

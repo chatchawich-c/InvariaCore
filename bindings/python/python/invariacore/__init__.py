@@ -7,7 +7,10 @@ from invariacore._core import (
     betz_residual,
     check_seven_si,
     cpg_step,
+    decouple_macro_seasonality,
     diffuse_common_mode,
+    emit_lean4,
+    emit_smt2,
     fdia_step,
     id_recycling_step,
     inject_apt_drift,
@@ -18,6 +21,8 @@ from invariacore._core import (
     nash_update,
     project_health_monotonic,
     sheaf_energy,
+    solve_minimax_nash,
+    tripartite_sheaf_obstruction,
     unique_id_entropy,
     yaw_invariant,
 )
@@ -27,7 +32,7 @@ from importlib.metadata import PackageNotFoundError, version as _pkg_version
 try:
     __version__ = _pkg_version("invariacore")
 except PackageNotFoundError:
-    __version__ = "0.2.1"
+    __version__ = "0.2.2"
 
 physics = SimpleNamespace(
     arrhenius_ctd=arrhenius_ctd,
@@ -88,4 +93,9 @@ __all__ = [
     "sheaf_energy",
     "unique_id_entropy",
     "yaw_invariant",
+    "solve_minimax_nash",
+    "decouple_macro_seasonality",
+    "tripartite_sheaf_obstruction",
+    "emit_smt2",
+    "emit_lean4",
 ]

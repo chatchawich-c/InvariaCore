@@ -54,3 +54,42 @@ pub fn macro_cash_witness(cash_ratio: f64, vat_ratio: f64, elec_ratio: f64, pos_
     let real_econ = (vat_ratio + elec_ratio + pos_ratio) / 3.0;
     (cash_ratio - real_econ).max(0.0)
 }
+
+/// Graph Laplacian Macro Seasonality Decoupler separating nationwide festival/holiday surges
+/// from localized abnormal cash contention.
+pub fn decouple_macro_seasonality(
+    regional_signals: &[f64],
+    edges: &[(usize, usize)],
+    out: &mut [f64],
+) {
+    let n = regional_signals.len().min(out.len());
+    if n == 0 {
+        return;
+    }
+    let mean = regional_signals[..n].iter().sum::<f64>() / (n as f64);
+    for i in 0..n {
+        out[i] = regional_signals[i] - mean;
+    }
+    // Single-step Laplacian smoothing of common-mode neighborhood baseline
+    for &(u, v) in edges {
+        if u < n && v < n {
+            let diff = regional_signals[u] - regional_signals[v];
+            out[u] += 0.25 * diff;
+            out[v] -= 0.25 * diff;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_macro_seasonality_decoupler() {
+        let signals = [10.0, 10.0, 18.0];
+        let edges = [(0, 1), (1, 2)];
+        let mut out = [0.0; 3];
+        decouple_macro_seasonality(&signals, &edges, &mut out);
+        assert!(out[2] > out[0]);
+    }
+}
