@@ -30,7 +30,9 @@ pub fn sheaf_schrodinger_localize(
     // Power iteration on (sigma*I - H_F) to find smallest eigenvalue lambda_0 and eigenvector psi_0
     let mut max_diag = 1.0f64;
     for i in 0..n_nodes {
-        let row_sum: f64 = (0..n_nodes).map(|j| libm::fabs(h_mat[i * n_nodes + j])).sum();
+        let row_sum: f64 = (0..n_nodes)
+            .map(|j| libm::fabs(h_mat[i * n_nodes + j]))
+            .sum();
         if row_sum > max_diag {
             max_diag = row_sum;
         }
@@ -63,7 +65,11 @@ pub fn sheaf_schrodinger_localize(
         lambda_0 = rq;
     }
 
-    let weight = if lambda_0 < 0.0 { libm::fabs(lambda_0) } else { 0.0 };
+    let weight = if lambda_0 < 0.0 {
+        libm::fabs(lambda_0)
+    } else {
+        0.0
+    };
     let scores: Vec<f64> = psi.iter().map(|&p| weight * p * p).collect();
     (lambda_0, scores)
 }

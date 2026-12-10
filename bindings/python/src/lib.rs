@@ -285,7 +285,6 @@ fn emit_lean4(sigma_min: f64, balance_delta: f64, nash_payoff: f64) -> String {
     .emit_lean4()
 }
 
-
 #[pyclass]
 #[derive(Clone)]
 struct RankEProcess {
@@ -322,8 +321,15 @@ impl RankEProcess {
 }
 
 #[pyfunction]
-fn sheaf_schrodinger_localize(py: Python<'_>, n_nodes: usize, edges: Vec<(usize, usize, f64)>, v_pot: Vec<f64>) -> (f64, Vec<f64>) {
-    py.allow_threads(|| invariacore_core::sheaf_schrodinger::sheaf_schrodinger_localize(n_nodes, &edges, &v_pot))
+fn sheaf_schrodinger_localize(
+    py: Python<'_>,
+    n_nodes: usize,
+    edges: Vec<(usize, usize, f64)>,
+    v_pot: Vec<f64>,
+) -> (f64, Vec<f64>) {
+    py.allow_threads(|| {
+        invariacore_core::sheaf_schrodinger::sheaf_schrodinger_localize(n_nodes, &edges, &v_pot)
+    })
 }
 
 #[pyfunction]
@@ -338,7 +344,9 @@ fn l1_sheaf_energy(py: Python<'_>, edges: Vec<(usize, usize, f64, f64)>, state: 
 
 #[pyfunction]
 fn conformal_rank_pvalue(py: Python<'_>, cal_scores: Vec<f64>, test_score: f64) -> f64 {
-    py.allow_threads(|| invariacore_core::rank_sheaf::conformal_rank_pvalue(&cal_scores, test_score))
+    py.allow_threads(|| {
+        invariacore_core::rank_sheaf::conformal_rank_pvalue(&cal_scores, test_score)
+    })
 }
 
 #[pymodule]
