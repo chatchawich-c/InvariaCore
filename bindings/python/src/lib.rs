@@ -285,6 +285,62 @@ fn emit_lean4(sigma_min: f64, balance_delta: f64, nash_payoff: f64) -> String {
     .emit_lean4()
 }
 
+
+#[pyclass]
+#[derive(Clone)]
+struct RankEProcess {
+    inner: invariacore_core::RankEProcess,
+    last_triggered: bool,
+}
+
+#[pymethods]
+impl RankEProcess {
+    #[new]
+    #[pyo3(signature = (m=16, alpha=0.05, omega=0.5, kappa=0.5, gamma=0.5))]
+    fn new(m: usize, alpha: f64, omega: f64, kappa: f64, gamma: f64) -> Self {
+        Self {
+            inner: invariacore_core::RankEProcess::new(m, alpha, omega, kappa, gamma),
+            last_triggered: false,
+        }
+    }
+
+    fn update(&mut self, x: Vec<f64>, y: Vec<f64>) -> (bool, f64, f64) {
+        let (trig, w, e) = self.inner.update_block(&x, &y);
+        self.last_triggered = trig;
+        (trig, w, e)
+    }
+
+    #[getter]
+    fn martingale_value(&self) -> f64 {
+        self.inner.wealth
+    }
+
+    #[getter]
+    fn triggered(&self) -> bool {
+        self.last_triggered
+    }
+}
+
+#[pyfunction]
+fn sheaf_schrodinger_localize(py: Python<'_>, n_nodes: usize, edges: Vec<(usize, usize, f64)>, v_pot: Vec<f64>) -> (f64, Vec<f64>) {
+    py.allow_threads(|| invariacore_core::sheaf_schrodinger::sheaf_schrodinger_localize(n_nodes, &edges, &v_pot))
+}
+
+#[pyfunction]
+fn fit_theil_sen_edge(py: Python<'_>, x_u: Vec<f64>, x_v: Vec<f64>) -> (f64, f64) {
+    py.allow_threads(|| invariacore_core::rank_sheaf::fit_theil_sen_edge(&x_u, &x_v))
+}
+
+#[pyfunction]
+fn l1_sheaf_energy(py: Python<'_>, edges: Vec<(usize, usize, f64, f64)>, state: Vec<f64>) -> f64 {
+    py.allow_threads(|| invariacore_core::rank_sheaf::l1_sheaf_energy(&edges, &state))
+}
+
+#[pyfunction]
+fn conformal_rank_pvalue(py: Python<'_>, cal_scores: Vec<f64>, test_score: f64) -> f64 {
+    py.allow_threads(|| invariacore_core::rank_sheaf::conformal_rank_pvalue(&cal_scores, test_score))
+}
+
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     for f in [
@@ -311,8 +367,13 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
         wrap_pyfunction!(tripartite_sheaf_obstruction, m)?,
         wrap_pyfunction!(emit_smt2, m)?,
         wrap_pyfunction!(emit_lean4, m)?,
+        wrap_pyfunction!(sheaf_schrodinger_localize, m)?,
+        wrap_pyfunction!(fit_theil_sen_edge, m)?,
+        wrap_pyfunction!(l1_sheaf_energy, m)?,
+        wrap_pyfunction!(conformal_rank_pvalue, m)?,
     ] {
         m.add_function(f)?;
     }
+    m.add_class::<RankEProcess>()?;
     Ok(())
 }

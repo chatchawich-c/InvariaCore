@@ -25,6 +25,11 @@ from invariacore._core import (
     tripartite_sheaf_obstruction,
     unique_id_entropy,
     yaw_invariant,
+    sheaf_schrodinger_localize,
+    fit_theil_sen_edge,
+    l1_sheaf_energy,
+    conformal_rank_pvalue,
+    RankEProcess,
 )
 from invariacore.engine import DiagnosisReport, WhiteBoxCyberSEM
 
@@ -98,4 +103,9 @@ __all__ = [
     "tripartite_sheaf_obstruction",
     "emit_smt2",
     "emit_lean4",
+    "sheaf_schrodinger_localize",
+    "fit_theil_sen_edge",
+    "l1_sheaf_energy",
+    "conformal_rank_pvalue",
+    "RankEProcess",
 ]

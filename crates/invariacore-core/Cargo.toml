@@ -8,10 +8,11 @@ repository.workspace = true
 
 [features]
 default = ["std", "physics", "finance", "audit"]
-std = []
+std = ["core-nonparam/std"]
 physics = []
 finance = []
 audit = []
 
 [dependencies]
 libm.workspace = true
+core-nonparam = { git = "https://github.com/chatchawich-c/CoreHub.git", tag = "v0.1.3", default-features = false }

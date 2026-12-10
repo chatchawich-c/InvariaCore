@@ -10,6 +10,8 @@ pub mod goertzel_cpg;
 pub mod redteam;
 pub mod seven_si;
 pub mod sheaf_auditor;
+pub mod sheaf_schrodinger;
+pub use core_nonparam::rank_eprocess::RankEProcess;
 
 #[cfg(feature = "physics")]
 pub mod aero;
@@ -28,3 +30,5 @@ pub mod audit;
 
 #[cfg(feature = "std")]
 pub mod cert;
+#[cfg(feature = "std")]
+pub mod rank_sheaf;
