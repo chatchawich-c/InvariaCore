@@ -37,7 +37,7 @@ from importlib.metadata import PackageNotFoundError, version as _pkg_version
 try:
     __version__ = _pkg_version("invariacore")
 except PackageNotFoundError:
-    __version__ = "0.2.2"
+    __version__ = "0.2.3"
 
 physics = SimpleNamespace(
     arrhenius_ctd=arrhenius_ctd,

@@ -2,6 +2,7 @@
 
 extern crate alloc;
 
+pub mod antipodal_coincidence;
 pub mod conformal_aci;
 pub mod drift_filter;
 pub mod fdia_observer;
@@ -10,7 +11,9 @@ pub mod goertzel_cpg;
 pub mod redteam;
 pub mod seven_si;
 pub mod sheaf_auditor;
+pub mod sheaf_curvature;
 pub mod sheaf_schrodinger;
+pub mod span_guard;
 pub use core_nonparam::rank_eprocess::RankEProcess;
 
 #[cfg(feature = "physics")]
