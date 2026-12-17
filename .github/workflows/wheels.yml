@@ -10,6 +10,11 @@ on:
         required: false
         type: boolean
         default: false
+      skip_macos_arm64:
+        description: "Skip macos-latest (aarch64) job for fast release"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
   id-token: write
@@ -45,12 +50,9 @@ jobs:
             target: x86_64
           - os: windows-latest
             target: x64
-          - os: macos-latest
-            target: aarch64
           - os: macos-15-intel
             target: x86_64
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -69,6 +71,30 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-dl-${{ matrix.os }}
+          path: dist-dl/*.whl
+  build-wheels-macos-arm64:
+    needs: check-release
+    if: ${{ needs.check-release.outputs.should_release == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_macos_arm64) }}
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          args: --release -m bindings/python/Cargo.toml -o dist-core
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          args: --release -m bindings/python-dl/Cargo.toml -o dist-dl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-core-macos-latest
+          path: dist-core/*.whl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-dl-macos-latest
           path: dist-dl/*.whl
   publish:
     needs: [check-release, build-wheels]
