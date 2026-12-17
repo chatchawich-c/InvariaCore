@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use InvariaCore or InvariaCore-DL in your research, please cite this repository."
 title: "InvariaCore"
 version: \"0.2.4\"
-doi: "10.5281/zenodo.24570209"
+doi: "10.5281/zenodo.25324669"
 date-released: "2026-11-26"
 license: Apache-2.0
 authors:

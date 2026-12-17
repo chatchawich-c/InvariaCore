@@ -1,6 +1,6 @@
 # InvariaCore `v0.2.2`
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24570209.svg)](https://doi.org/10.5281/zenodo.24570209)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24570186.svg)](https://doi.org/10.5281/zenodo.24570186)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/InvariaCore/)
 [![PyPI version](https://img.shields.io/pypi/v/invariacore.svg)](https://pypi.org/project/invariacore/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/InvariaCore)
