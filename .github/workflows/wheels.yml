@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths: ["Cargo.toml", "crates/**", "bindings/**"]
   workflow_dispatch:
+    inputs:
+      force_release:
+        description: "Force build & publish even if tag already exists"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
   id-token: write
@@ -21,7 +27,9 @@ jobs:
         run: |
           VER=$(grep -m1 '^version = ' Cargo.toml | cut -d '"' -f2)
           echo "version=$VER" >> $GITHUB_OUTPUT
-          if git rev-parse "v$VER" >/dev/null 2>&1; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.force_release }}" == "true" ]]; then
+            echo "should_release=true" >> $GITHUB_OUTPUT
+          elif git rev-parse "v$VER" >/dev/null 2>&1; then
             echo "should_release=false" >> $GITHUB_OUTPUT
           else
             echo "should_release=true" >> $GITHUB_OUTPUT
@@ -99,6 +107,7 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist-core/
+          skip-existing: true
   publish-dl:
     needs: [check-release, build-wheels]
     if: ${{ !cancelled() && needs.build-wheels.result == 'success' && needs.check-release.outputs.should_release == 'true' }}
@@ -113,3 +122,4 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist-dl/
+          skip-existing: true
