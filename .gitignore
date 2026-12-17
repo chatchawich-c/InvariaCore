@@ -9,3 +9,5 @@ __pycache__/
 *.whl
 .DS_Store
 dist/
+
+catboost_info/
