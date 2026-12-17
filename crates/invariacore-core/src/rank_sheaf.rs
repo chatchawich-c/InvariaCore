@@ -1,5 +1,6 @@
 //! High-Breakdown Spatial-Rank (L1) Sheaf + Theil-Sen Coboundary + Conformal Rank.
 
+pub use crate::sheaf_schrodinger::CellularSheafLaplacian;
 use core_nonparam::theil_sen::fast_theil_sen;
 
 /// Fit robust Theil-Sen coboundary map `(slope, intercept)` on edge `(u -> v)` (`29.29%` breakdown).

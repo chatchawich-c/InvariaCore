@@ -8,12 +8,17 @@ pub mod drift_filter;
 pub mod fdia_observer;
 pub mod game_guard;
 pub mod goertzel_cpg;
+pub mod phase_braid;
 pub mod redteam;
 pub mod seven_si;
 pub mod sheaf_auditor;
 pub mod sheaf_curvature;
 pub mod sheaf_schrodinger;
 pub mod span_guard;
+pub mod thermal_spanguard;
+pub mod zerosum_thermal;
+pub const R_GAS: f64 = 8.314_462_6;
+pub use crate::sheaf_schrodinger::CellularSheafLaplacian;
 pub use core_nonparam::rank_eprocess::RankEProcess;
 
 #[cfg(feature = "physics")]

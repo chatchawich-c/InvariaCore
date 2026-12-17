@@ -1,7 +1,7 @@
 use alloc::vec::Vec;
 use libm::exp;
 
-pub const R_GAS: f64 = 8.314_462_6;
+pub use crate::R_GAS;
 
 /// Arrhenius Cumulative Thermal Dose (CTD): returns (series, total).
 pub fn arrhenius_ctd(temps_k: &[f64], dt_sec: f64, ea_j_mol: f64, t_ref_k: f64) -> (Vec<f64>, f64) {
