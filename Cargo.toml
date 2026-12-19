@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/invariacore-core",
     "crates/invariacore-dl",
+    "crates/invariacore-pq-policy",
     "bindings/python",
     "bindings/python-dl",
 ]
